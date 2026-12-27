@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: bonhafen-demo
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: python online.py
+    healthCheckPath: /health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: STAFF_PASSWORD
+        sync: false
